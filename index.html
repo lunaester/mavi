@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>✿ Mensagem Especial ✿</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet"/>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    min-height: 100vh;
+    background: linear-gradient(135deg, #ffe0ec 0%, #d4f5e2 50%, #ffe8f5 100%);
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Nunito', sans-serif; overflow-x: hidden;
+  }
+  .bg-petals { position: fixed; inset: 0; pointer-events: none; z-index: 0; overflow: hidden; }
+  .petal { position: absolute; animation: drift linear infinite; opacity: 0.35; }
+  @keyframes drift {
+    0%   { transform: translateY(-40px) rotate(0deg); opacity: 0; }
+    10%  { opacity: 0.35; }
+    100% { transform: translateY(110vh) rotate(360deg); opacity: 0; }
+  }
+  .card {
+    position: relative; z-index: 1;
+    background: rgba(255,255,255,0.78);
+    backdrop-filter: blur(12px);
+    border-radius: 28px; padding: 3rem 2.5rem;
+    max-width: 420px; width: 92vw; text-align: center;
+    box-shadow: 0 8px 40px rgba(244,114,182,0.18);
+    animation: popIn 0.7s cubic-bezier(.22,1.5,.36,1) both;
+  }
+  @keyframes popIn {
+    from { opacity: 0; transform: scale(0.85) translateY(30px); }
+    to   { opacity: 1; transform: scale(1) translateY(0); }
+  }
+  .deco { font-size: 48px; margin-bottom: 0.6rem; display: block; animation: wobble 2.5s ease-in-out infinite; }
+  @keyframes wobble { 0%,100%{transform:rotate(-5deg)} 50%{transform:rotate(5deg)} }
+  h1 { font-family: 'Pacifico', cursive; font-size: 24px; color: #f472b6; margin-bottom: 0.3rem; }
+  .tagline { font-size: 12px; color: #4ade80; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; margin-bottom: 2rem; }
+  .field-label { display: block; text-align: left; font-size: 13px; font-weight: 700; color: #7a4060; margin-bottom: 8px; }
+  input[type="text"] {
+    width: 100%; padding: 14px 20px;
+    border: 2.5px solid #fbb6d4; border-radius: 50px;
+    font-size: 15px; font-family: 'Nunito', sans-serif;
+    outline: none; background: rgba(255,255,255,0.9);
+    color: #4a2040; text-align: center;
+    transition: border-color 0.25s; margin-bottom: 1.2rem;
+  }
+  input[type="text"]:focus { border-color: #f472b6; box-shadow: 0 0 0 4px rgba(244,114,182,0.15); }
+  input[type="text"]::placeholder { color: #d4a0bb; }
+  .btn {
+    width: 100%; padding: 14px; border: none; border-radius: 50px;
+    background: linear-gradient(135deg, #f472b6 0%, #4ade80 100%);
+    color: #fff; font-size: 16px; font-family: 'Nunito', sans-serif;
+    font-weight: 800; cursor: pointer;
+    transition: transform 0.15s; box-shadow: 0 4px 18px rgba(244,114,182,0.35);
+  }
+  .btn:hover { transform: scale(1.03); }
+  .btn:active { transform: scale(0.97); }
+  .err { font-size: 13px; color: #f472b6; font-weight: 700; min-height: 20px; margin-top: 10px; }
+  .dots { margin-top: 1.2rem; font-size: 14px; color: #fbb6d4; letter-spacing: 6px; }
+  #successCard { display: none; }
+  .kitty-wrap { margin: 0 auto 1rem; width: 100px; height: 100px; animation: jump 0.55s ease-in-out infinite alternate; }
+  @keyframes jump { from { transform: translateY(0); } to { transform: translateY(-18px); } }
+  .kitty-wrap svg { width: 100px; height: 100px; }
+  h2 { font-family: 'Pacifico', cursive; font-size: 26px; color: #f472b6; margin-bottom: 1rem; line-height: 1.35; }
+  .msg-box {
+    background: linear-gradient(135deg, rgba(252,231,243,0.8), rgba(220,252,231,0.8));
+    border: 2.5px dashed #fbb6d4; border-radius: 20px;
+    padding: 1.4rem 1.6rem; font-size: 16px; line-height: 1.85;
+    color: #7a4060; font-weight: 600; margin-bottom: 1.5rem;
+  }
+  .hl { color: #f472b6; font-size: 18px; font-weight: 800; }
+  .hl2 { color: #16a34a; font-weight: 800; }
+  .emoji-row { font-size: 26px; letter-spacing: 8px; }
+  .heart-float {
+    position: fixed; pointer-events: none; font-size: 20px;
+    animation: riseUp 4s ease-in forwards; z-index: 999;
+  }
+  @keyframes riseUp {
+    0%  { opacity: 1; transform: translateY(0) scale(0.8); }
+    80% { opacity: 0.6; }
+    100%{ opacity: 0; transform: translateY(-90vh) scale(1.3); }
+  }
+</style>
+</head>
+<body>
+<div class="bg-petals" id="bgPetals"></div>
+
+<div class="card" id="loginCard">
+  <span class="deco">🌸</span>
+  <h1>Olá, tudo bem?</h1>
+  <p class="tagline">✦ uma surpresa te espera ✦</p>
+  <label class="field-label" for="nameInput">Qual é o seu nome?</label>
+  <input type="text" id="nameInput" placeholder="Digite aqui..." autocomplete="off"/>
+  <button class="btn" onclick="checkName()">Entrar ✨</button>
+  <p class="err" id="errMsg"></p>
+  <p class="dots">✿ ✿ ✿</p>
+</div>
+
+<div class="card" id="successCard">
+  <p class="emoji-row">🌸 💖 🌷</p>
+  <div class="kitty-wrap">
+    <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+      <polygon points="20,40 30,14 40,40" fill="#fff" stroke="#f472b6" stroke-width="2"/>
+      <polygon points="60,40 70,14 80,40" fill="#fff" stroke="#f472b6" stroke-width="2"/>
+      <polygon points="23,40 30,20 37,40" fill="#ffd6e7"/>
+      <polygon points="63,40 70,20 77,40" fill="#ffd6e7"/>
+      <ellipse cx="50" cy="59" rx="30" ry="27" fill="#fff" stroke="#f472b6" stroke-width="2"/>
+      <ellipse cx="30" cy="40" rx="9" ry="6" fill="#f472b6"/>
+      <circle cx="30" cy="40" r="3.5" fill="#fff"/>
+      <ellipse cx="40" cy="55" rx="5" ry="5" fill="#333"/>
+      <ellipse cx="60" cy="55" rx="5" ry="5" fill="#333"/>
+      <circle cx="42" cy="53" r="1.8" fill="#fff"/>
+      <circle cx="62" cy="53" r="1.8" fill="#fff"/>
+      <ellipse cx="50" cy="63" rx="3" ry="2" fill="#f9a8d4"/>
+      <line x1="18" y1="62" x2="43" y2="64" stroke="#ccc" stroke-width="1.2"/>
+      <line x1="18" y1="67" x2="43" y2="67" stroke="#ccc" stroke-width="1.2"/>
+      <line x1="57" y1="64" x2="82" y2="62" stroke="#ccc" stroke-width="1.2"/>
+      <line x1="57" y1="67" x2="82" y2="67" stroke="#ccc" stroke-width="1.2"/>
+      <ellipse cx="50" cy="90" rx="22" ry="13" fill="#fff" stroke="#f472b6" stroke-width="2"/>
+      <text x="50" y="95" text-anchor="middle" font-size="13" fill="#f472b6">♡</text>
+    </svg>
+  </div>
+  <h2>Para a minha<br>Maria Vitória 💖</h2>
+  <div class="msg-box">
+    Você é o <span class="hl">amor da minha vida</span> e o
+    <span class="hl2">melhor presente</span> que eu já recebi na minha vida.<br><br>
+    Cada segundo do meu dia fica mais bonito com você.<br><br>
+    Eu te <span class="hl">amoooo</span> demais! ✨
+  </div>
+  <p class="emoji-row">💚 🌸 💖 🌷 💚</p>
+</div>
+
+<script>
+  (function(){
+    var c=document.getElementById('bgPetals');
+    var e=['🌸','🌷','💖','💚','✿','🍀'];
+    for(var i=0;i<18;i++){
+      var s=document.createElement('span');
+      s.className='petal';
+      s.textContent=e[Math.floor(Math.random()*e.length)];
+      s.style.left=Math.random()*100+'%';
+      s.style.animationDuration=(8+Math.random()*10)+'s';
+      s.style.animationDelay=(Math.random()*12)+'s';
+      s.style.fontSize=(14+Math.random()*14)+'px';
+      c.appendChild(s);
+    }
+  })();
+
+  function checkName(){
+    var v=document.getElementById('nameInput').value.trim().toLowerCase();
+    var n=v.normalize('NFD').replace(/[\u0300-\u036f]/g,'');
+    if(n==='maria vitoria'){
+      document.getElementById('loginCard').style.display='none';
+      document.getElementById('successCard').style.display='block';
+      spawnHearts();
+    } else {
+      var e=document.getElementById('errMsg');
+      e.textContent='Hmm, não reconheço esse nome... tente de novo 🌸';
+      setTimeout(function(){ e.textContent=''; },2800);
+    }
+  }
+
+  document.addEventListener('keydown',function(e){ if(e.key==='Enter') checkName(); });
+
+  function spawnHearts(){
+    var emojis=['💖','🌸','💚','🌷','✨','💕','🌺'];
+    for(var i=0;i<22;i++){
+      (function(idx){
+        setTimeout(function(){
+          var h=document.createElement('span');
+          h.className='heart-float';
+          h.textContent=emojis[Math.floor(Math.random()*emojis.length)];
+          h.style.left=Math.random()*95+'%';
+          h.style.bottom='0';
+          h.style.animationDelay=(Math.random()*1.5)+'s';
+          h.style.animationDuration=(3+Math.random()*2)+'s';
+          document.body.appendChild(h);
+          setTimeout(function(){ h.remove(); },6000);
+        },idx*200);
+      })(i);
+    }
+  }
+</script>
+</body>
+</html>
